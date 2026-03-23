@@ -63,7 +63,7 @@ NGO Connect is a role-based donation platform built with Django and SQLite where
   - Donor -> Donor Dashboard
     
 ## Here are some snap shots
-<img width="1500" height="866" alt="Screenshot 2026-03-23 144538" src="https://github.com/user-attachments/assets/82800414-ba38-4c41-b379-8af8b4cac48d" />
+<img width="1000" height="600" alt="Screenshot 2026-03-23 144538" src="https://github.com/user-attachments/assets/82800414-ba38-4c41-b379-8af8b4cac48d" />
 <img width="1858" height="874" alt="Screenshot 2026-03-23 144848" src="https://github.com/user-attachments/assets/1d205e77-3906-4760-9af7-2768f26879b8" />
 <img width="1859" height="859" alt="Screenshot 2026-03-23 144918" src="https://github.com/user-attachments/assets/f5041e67-6708-4a9f-a44b-745c8d36c0d8" />
 <img width="1865" height="858" alt="Screenshot 2026-03-23 144932" src="https://github.com/user-attachments/assets/9f685e06-f378-4e82-a73d-9a9fe1e7a7b4" />
