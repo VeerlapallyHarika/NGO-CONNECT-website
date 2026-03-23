@@ -26,35 +26,6 @@ NGO Connect is a role-based donation platform built with Django and SQLite where
 - Database: SQLite
 - Frontend: HTML, CSS, JavaScript
 
-## Project Structure
-
-ngo_connect/
-- manage.py
-- db.sqlite3
-- requirements.txt
-- README.md
-- app/
-  - admin.py
-  - models.py
-  - views.py
-  - urls.py
-  - migrations/
-- ngo_connect/
-  - settings.py
-  - urls.py
-- templates/
-  - base.html
-  - home.html
-  - register.html
-  - login.html
-  - ngo_dashboard.html
-  - donor_dashboard.html
-  - create_request.html
-  - browse_requests.html
-  - chat.html
-- static/
-  - style.css
-  - main.js
 
 ## Setup Instructions
 
@@ -72,19 +43,13 @@ ngo_connect/
    python manage.py migrate
    ```
 
-4. (Optional) Create an admin account:
-
-   ```bash
-   python manage.py createsuperuser
-   ```
-
-5. Run the server:
+4. Run the server:
 
    ```bash
    python manage.py runserver
    ```
 
-6. Open in browser:
+5. Open in browser:
 
    ```
    http://127.0.0.1:8000/
@@ -96,9 +61,5 @@ ngo_connect/
 - Login redirects automatically:
   - NGO -> NGO Dashboard
   - Donor -> Donor Dashboard
-
-## Notes
-
-- Password hashing is handled by Django authentication.
-- Chat is unlocked only when a donation offer is accepted.
-- SQLite is used by default and configured in settings.
+    
+## Here are some snap shots
