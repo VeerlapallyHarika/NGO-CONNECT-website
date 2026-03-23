@@ -1,0 +1,38 @@
+{% extends 'base.html' %}
+
+{% block content %}
+<h2>Browse NGO Requests</h2>
+<form method="get" class="search-bar">
+    <input type="text" name="q" placeholder="Search by item, NGO, description" value="{{ query }}">
+    <input type="text" name="location" placeholder="Filter by location" value="{{ location }}">
+    <button class="btn" type="submit">Search</button>
+</form>
+
+<div class="card-grid">
+    {% for req in requests %}
+        <div class="card">
+            <h3>{{ req.item_name }}</h3>
+            <p><strong>NGO:</strong> {{ req.ngo.name }}</p>
+            <p><strong>Required Qty:</strong> {{ req.quantity }}</p>
+            <p><strong>Description:</strong> {{ req.description }}</p>
+            <p><strong>Location:</strong> {{ req.location }}</p>
+            <p><strong>Deadline:</strong> {{ req.deadline }}</p>
+            <form method="post" action="{% url 'donate_to_request' req.id %}" class="donate-form">
+                {% csrf_token %}
+                <label>Offered Item
+                    <input type="text" name="offered_item" value="{{ req.item_name }}" required>
+                </label>
+                <label>Quantity
+                    <input type="number" name="quantity" min="1" value="1" required>
+                </label>
+                <label>Note
+                    <textarea name="note" rows="2" placeholder="Optional note to NGO"></textarea>
+                </label>
+                <button class="btn" type="submit">Donate</button>
+            </form>
+        </div>
+    {% empty %}
+        <p>No requests found.</p>
+    {% endfor %}
+</div>
+{% endblock %}

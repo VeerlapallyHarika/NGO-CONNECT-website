@@ -1,0 +1,51 @@
+{% extends 'base.html' %}
+
+{% block content %}
+<h2>Donor Dashboard</h2>
+<div class="profile-row">
+    <div class="card">
+        <h3>Profile</h3>
+        <p><strong>Name:</strong> {{ user.name }}</p>
+        <p><strong>Email:</strong> {{ user.email }}</p>
+        <p><strong>Location:</strong> {{ user.location }}</p>
+        <a href="{% url 'browse_requests' %}" class="btn">Browse NGO Requests</a>
+    </div>
+</div>
+
+<section>
+    <h3>Available Requests</h3>
+    <div class="card-grid">
+        {% for req in available_requests %}
+            <div class="card">
+                <h4>{{ req.item_name }}</h4>
+                <p><strong>NGO:</strong> {{ req.ngo.name }}</p>
+                <p><strong>Needed:</strong> {{ req.quantity }}</p>
+                <p><strong>Location:</strong> {{ req.location }}</p>
+                <p><strong>Deadline:</strong> {{ req.deadline }}</p>
+                <a href="{% url 'browse_requests' %}" class="btn btn-outline">Donate</a>
+            </div>
+        {% empty %}
+            <p>No open requests available.</p>
+        {% endfor %}
+    </div>
+</section>
+
+<section>
+    <h3>Your Donation History</h3>
+    <div class="card-grid">
+        {% for donation in donation_history %}
+            <div class="card">
+                <h4>{{ donation.request.item_name }}</h4>
+                <p><strong>NGO:</strong> {{ donation.request.ngo.name }}</p>
+                <p><strong>Offered:</strong> {{ donation.offered_item }} ({{ donation.quantity }})</p>
+                <p><strong>Status:</strong> {{ donation.get_status_display }}</p>
+                {% if donation.status == 'ACCEPTED' or donation.status == 'COMPLETED' %}
+                    <a class="btn btn-outline" href="{% url 'chat' donation.id %}">Chat with NGO</a>
+                {% endif %}
+            </div>
+        {% empty %}
+            <p>You have not submitted any donations yet.</p>
+        {% endfor %}
+    </div>
+</section>
+{% endblock %}

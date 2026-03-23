@@ -1,0 +1,23 @@
+{% extends 'base.html' %}
+
+{% block content %}
+<h2>Chat for Donation #{{ donation.id }}</h2>
+<p><strong>Request:</strong> {{ donation.request.item_name }} | <strong>Status:</strong> {{ donation.get_status_display }}</p>
+
+<div class="chat-box" id="chat-box">
+    {% for msg in messages %}
+        <div class="chat-msg {% if msg.sender_id == user.id %}mine{% endif %}">
+            <div class="meta">{{ msg.sender.name }} - {{ msg.timestamp|date:'M d, Y H:i' }}</div>
+            <div class="text">{{ msg.message }}</div>
+        </div>
+    {% empty %}
+        <p>No messages yet. Start the conversation.</p>
+    {% endfor %}
+</div>
+
+<form method="post" class="chat-form">
+    {% csrf_token %}
+    <textarea name="message" rows="3" placeholder="Write your message" required></textarea>
+    <button class="btn" type="submit">Send</button>
+</form>
+{% endblock %}

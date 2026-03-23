@@ -1,0 +1,80 @@
+{% extends 'base.html' %}
+
+{% block content %}
+<h2>NGO Dashboard</h2>
+<div class="profile-row">
+    <div class="card">
+        <h3>Profile</h3>
+        <p><strong>Name:</strong> {{ user.name }}</p>
+        <p><strong>Email:</strong> {{ user.email }}</p>
+        <p><strong>Location:</strong> {{ user.location }}</p>
+        <a href="{% url 'create_request' %}" class="btn">Create New Request</a>
+    </div>
+</div>
+
+<section>
+    <h3>Your Donation Requests</h3>
+    <div class="card-grid">
+        {% for req in created_requests %}
+            <div class="card">
+                <h4>{{ req.item_name }}</h4>
+                <p><strong>Quantity:</strong> {{ req.quantity }}</p>
+                <p><strong>Description:</strong> {{ req.description }}</p>
+                <p><strong>Location:</strong> {{ req.location }}</p>
+                <p><strong>Deadline:</strong> {{ req.deadline }}</p>
+                <p><strong>Status:</strong> {{ req.get_status_display }}</p>
+                {% if req.status != 'COMPLETED' %}
+                <form method="post" action="{% url 'mark_request_completed' req.id %}">
+                    {% csrf_token %}
+                    <button class="btn btn-outline" type="submit">Mark Completed</button>
+                </form>
+                {% endif %}
+            </div>
+        {% empty %}
+            <p>No requests posted yet.</p>
+        {% endfor %}
+    </div>
+</section>
+
+<section>
+    <h3>Incoming Donor Offers</h3>
+    <div class="card-grid">
+        {% for offer in incoming_offers %}
+            <div class="card">
+                <h4>{{ offer.request.item_name }} ({{ offer.request.location }})</h4>
+                <p><strong>Donor:</strong> {{ offer.donor.name }}</p>
+                <p><strong>Offered Item:</strong> {{ offer.offered_item }}</p>
+                <p><strong>Quantity:</strong> {{ offer.quantity }}</p>
+                <p><strong>Note:</strong> {{ offer.note|default:'-' }}</p>
+                <p><strong>Status:</strong> {{ offer.get_status_display }}</p>
+
+                {% if offer.status == 'PENDING' %}
+                    <div class="action-row">
+                        <form method="post" action="{% url 'update_donation_status' offer.id %}">
+                            {% csrf_token %}
+                            <input type="hidden" name="status" value="ACCEPTED">
+                            <button class="btn" type="submit">Accept</button>
+                        </form>
+                        <form method="post" action="{% url 'update_donation_status' offer.id %}">
+                            {% csrf_token %}
+                            <input type="hidden" name="status" value="REJECTED">
+                            <button class="btn btn-danger" type="submit">Reject</button>
+                        </form>
+                    </div>
+                {% elif offer.status == 'ACCEPTED' or offer.status == 'COMPLETED' %}
+                    <a class="btn btn-outline" href="{% url 'chat' offer.id %}">Open Chat</a>
+                    {% if offer.status != 'COMPLETED' %}
+                    <form method="post" action="{% url 'update_donation_status' offer.id %}">
+                        {% csrf_token %}
+                        <input type="hidden" name="status" value="COMPLETED">
+                        <button class="btn" type="submit">Mark Donation Completed</button>
+                    </form>
+                    {% endif %}
+                {% endif %}
+            </div>
+        {% empty %}
+            <p>No donor offers yet.</p>
+        {% endfor %}
+    </div>
+</section>
+{% endblock %}

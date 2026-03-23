@@ -1,0 +1,26 @@
+{% extends 'base.html' %}
+
+{% block content %}
+<div class="form-card">
+    <h2>Create Donation Request</h2>
+    <form method="post" class="form-grid">
+        {% csrf_token %}
+        <label>Item Name
+            <input type="text" name="item_name" required>
+        </label>
+        <label>Quantity
+            <input type="number" name="quantity" min="1" required>
+        </label>
+        <label>Description
+            <textarea name="description" rows="4" required></textarea>
+        </label>
+        <label>Location
+            <input type="text" name="location" required>
+        </label>
+        <label>Deadline
+            <input type="date" name="deadline" required>
+        </label>
+        <button type="submit" class="btn">Post Request</button>
+    </form>
+</div>
+{% endblock %}

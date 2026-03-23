@@ -1,0 +1,30 @@
+{% extends 'base.html' %}
+
+{% block content %}
+<div class="form-card">
+    <h2>Create Account</h2>
+    <form method="post" class="form-grid">
+        {% csrf_token %}
+        <label>Name
+            <input type="text" name="name" required>
+        </label>
+        <label>Email
+            <input type="email" name="email" required>
+        </label>
+        <label>Password
+            <input type="password" name="password" required>
+        </label>
+        <label>Role
+            <select name="role" required>
+                <option value="">Select Role</option>
+                <option value="NGO">NGO</option>
+                <option value="DONOR">Donor</option>
+            </select>
+        </label>
+        <label>Location
+            <input type="text" name="location" required>
+        </label>
+        <button type="submit" class="btn">Register</button>
+    </form>
+</div>
+{% endblock %}

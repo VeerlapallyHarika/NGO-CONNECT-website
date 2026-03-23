@@ -1,0 +1,17 @@
+{% extends 'base.html' %}
+
+{% block content %}
+<div class="form-card">
+    <h2>Login</h2>
+    <form method="post" class="form-grid">
+        {% csrf_token %}
+        <label>Email
+            <input type="email" name="email" required>
+        </label>
+        <label>Password
+            <input type="password" name="password" required>
+        </label>
+        <button type="submit" class="btn">Login</button>
+    </form>
+</div>
+{% endblock %}

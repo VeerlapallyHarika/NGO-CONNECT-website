@@ -1,0 +1,96 @@
+{% extends 'base.html' %}
+
+{% block content %}
+<section class="hero">
+    <h1>Connect NGOs with Donors in One Place</h1>
+    <p>NGO Connect helps NGOs post urgent needs and enables donors to respond with meaningful support.</p>
+    <div class="hero-actions">
+        {% if user.is_authenticated %}
+            <a class="btn" href="{% url 'dashboard' %}">Go to Dashboard</a>
+        {% else %}
+            <a class="btn" href="{% url 'register' %}">Get Started</a>
+            <a class="btn btn-outline" href="{% url 'login' %}">Login</a>
+        {% endif %}
+    </div>
+</section>
+
+<section class="home-section how-it-works">
+    <div class="section-heading">
+        <h2>How It Works</h2>
+        <p>A simple 3-step flow to support communities faster.</p>
+    </div>
+    <div class="home-grid home-grid-3">
+        <article class="home-card">
+            <h3>1. NGOs Post Needs</h3>
+            <p>NGOs create requests for essential items like books, clothes, food, and supplies.</p>
+        </article>
+        <article class="home-card">
+            <h3>2. Donors Respond</h3>
+            <p>Donors browse requests, choose what they can support, and submit donation offers.</p>
+        </article>
+        <article class="home-card">
+            <h3>3. Connect & Complete</h3>
+            <p>Once accepted, NGOs and donors coordinate and complete the donation with transparency.</p>
+        </article>
+    </div>
+</section>
+
+<section class="home-section featured-requests">
+    <div class="section-heading">
+        <h2>Featured Urgent Requests</h2>
+        <p>Examples of current needs across partner NGOs.</p>
+    </div>
+    <div class="home-grid home-grid-3">
+        <article class="home-card request-card">
+            <h3>Books for Rural Students</h3>
+            <p>Need school books and notebooks to support 120 children in after-school learning centers.</p>
+            <a class="btn" href="{% if user.is_authenticated %}{% url 'browse_requests' %}{% else %}{% url 'login' %}{% endif %}">Donate</a>
+        </article>
+        <article class="home-card request-card">
+            <h3>Winter Clothes Drive</h3>
+            <p>Collecting warm clothes and blankets for families in high-risk areas this season.</p>
+            <a class="btn" href="{% if user.is_authenticated %}{% url 'browse_requests' %}{% else %}{% url 'login' %}{% endif %}">Donate</a>
+        </article>
+        <article class="home-card request-card">
+            <h3>Hygiene Kits for Women</h3>
+            <p>Seeking hygiene essentials to distribute monthly kits to underserved communities.</p>
+            <a class="btn" href="{% if user.is_authenticated %}{% url 'browse_requests' %}{% else %}{% url 'login' %}{% endif %}">Donate</a>
+        </article>
+    </div>
+</section>
+
+<section class="home-section why-choose-section">
+    <div class="section-heading">
+        <h2>Why Choose NGO Connect?</h2>
+        <p>Built to make giving simple, transparent, and meaningful for everyone involved.</p>
+    </div>
+    <div class="home-grid home-grid-3 why-choose-grid">
+        <article class="home-card why-card">
+            <h3>Easy Donations</h3>
+            <p>Donors can quickly connect with NGOs and contribute without complications.</p>
+        </article>
+        <article class="home-card why-card">
+            <h3>Transparent Process</h3>
+            <p>Users can track donations from request to completion.</p>
+        </article>
+        <article class="home-card why-card">
+            <h3>Real Impact</h3>
+            <p>Every contribution directly helps people in need.</p>
+        </article>
+    </div>
+</section>
+
+<section class="home-section cta-section">
+    <h2>Start Making a Difference Today</h2>
+    <p>Join NGO Connect and be part of a transparent, community-driven donation ecosystem.</p>
+    <div class="cta-actions">
+        <a class="btn" href="{% url 'register' %}">Join as Donor</a>
+        <a class="btn btn-outline" href="{% url 'register' %}">Register as NGO</a>
+    </div>
+</section>
+
+<footer class="site-footer">
+    <p>NGO Connect</p>
+    <p>&copy; {% now "Y" %} NGO Connect. All rights reserved.</p>
+</footer>
+{% endblock %}
